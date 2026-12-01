@@ -10,6 +10,7 @@ import SelfQuicklinks from './SelfQuicklinks';
 import RiddensQuicklinks from './RiddensQuicklinks';
 import WeaponsQuicklinks from './WeaponsQuicklinks';
 import StatisticsState from '@components/self/StatisticsState';
+const site = 'https://b4bstats.mazz.lol';
 const links = [
   ['/', 'Overview'],
   ['/self', 'Local save'],
@@ -31,10 +32,35 @@ export default function MainLayout({
   const [opened, setOpened] = useState(false);
   const router = useRouter();
   const stats = useAtomValue(StatisticsState);
+  const path = router.asPath.split(/[?#]/)[0].replace(/\/?$/, '/');
+  const locales = (router.locales ?? []).filter((locale) => locale !== 'default');
+  // A statically optimized dynamic route prerenders with its "[param]" placeholder: leave its
+  // canonical to the client render, which has the real path.
+  const indexable = router.locale !== 'default' && !path.includes('[');
   return (
     <>
       <Head>
-        <title>{title} | B4BSTATS</title>
+        <title>{`${title} | B4BSTATS`}</title>
+        {indexable && (
+          <link key="canonical" rel="canonical" href={`${site}/${router.locale}${path}`} />
+        )}
+        {indexable &&
+          locales.map((locale) => (
+            <link
+              key={`hreflang-${locale}`}
+              rel="alternate"
+              hrefLang={locale}
+              href={`${site}/${locale}${path}`}
+            />
+          ))}
+        {indexable && (
+          <link
+            key="hreflang-x-default"
+            rel="alternate"
+            hrefLang="x-default"
+            href={`${site}/en${path}`}
+          />
+        )}
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <meta name="theme-color" content="#d41002" />
       </Head>
