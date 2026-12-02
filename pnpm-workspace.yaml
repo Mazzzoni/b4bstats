@@ -1,4 +1,4 @@
-# pnpm settings (MyRiven/infra README §3.7). pnpm reads them here, never from package.json or .npmrc.
+# pnpm settings. pnpm reads them here, never from package.json or .npmrc.
 
 # Install scripts: every dependency that ships one is decided here, true or false (`pnpm approve-builds`).
 allowBuilds:

@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# Standard Node image (MyRiven/infra README §3.7), Next.js standalone variant. Node images from 25 on ship without
+# Next.js standalone image. Node images from 25 on ship without
 # corepack: it is installed here, then it runs the pnpm version pinned by "packageManager" in package.json.
 ARG NODE_IMAGE=node:26.14.0-alpine
 
