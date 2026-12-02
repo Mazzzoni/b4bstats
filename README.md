@@ -9,7 +9,7 @@ A Back 4 Blood statistics website with player profiles, leaderboards, save analy
 - Jotai for state management
 - Chart.js 4 for graphs
 - i18next for translations
-- Node.js 24 and pnpm
+- Node.js 26 and pnpm 12
 
 ## Credits
 

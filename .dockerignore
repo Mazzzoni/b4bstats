@@ -4,12 +4,6 @@ out
 .git
 .idea
 .env*
-.pnp.*
-.yarn/cache
-.yarn/install-state.gz
-.yarn/unplugged
 *.tsbuildinfo
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 .DS_Store

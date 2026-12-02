@@ -1,27 +1,28 @@
-# syntax=docker/dockerfile:1
-FROM node:24.22.1-bookworm-slim AS build
+# syntax=docker/dockerfile:1.7
+# Standard Node image (MyRiven/infra README §3.7), Next.js standalone variant. Node images from 25 on ship without
+# corepack: it is installed here, then it runs the pnpm version pinned by "packageManager" in package.json.
+ARG NODE_IMAGE=node:26.14.0-alpine
 
+FROM ${NODE_IMAGE} AS deps
 WORKDIR /app
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
+    NEXT_TELEMETRY_DISABLED=1
+RUN npm install -g corepack@0.36.0 && corepack enable pnpm
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
+    pnpm install --frozen-lockfile
 
-RUN corepack enable && corepack prepare pnpm@10.34.6 --activate
-COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
+FROM deps AS build
 COPY . .
-ENV NEXT_TELEMETRY_DISABLED=1
-
+# The site's settings are read at build time from the env_local secret, never baked into a layer.
 RUN --mount=type=secret,id=env_local,target=/app/.env.local pnpm build
 
-FROM node:24.22.1-bookworm-slim AS runtime
-
+FROM ${NODE_IMAGE} AS runtime
 WORKDIR /app
-
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0 NEXT_TELEMETRY_DISABLED=1
-
 COPY --from=build --chown=node:node /app/.next/main/standalone ./
 COPY --from=build --chown=node:node /app/.next/main/static ./.next/main/static
 COPY --from=build --chown=node:node /app/public ./public
 USER node
-
 EXPOSE 3000
-
 CMD ["node", "server.js"]
