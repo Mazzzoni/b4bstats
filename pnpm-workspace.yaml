@@ -1,0 +1,16 @@
+# pnpm settings (MyRiven/infra README §3.7). pnpm reads them here, never from package.json or .npmrc.
+
+# Install scripts: every dependency that ships one is decided here, true or false (`pnpm approve-builds`).
+allowBuilds:
+  "@parcel/watcher": false
+  sharp: true
+  unrs-resolver: false
+
+# Forced versions, mostly for security advisories: one comment each with the advisory, removed once upstream is fixed.
+overrides:
+  # minimatch ReDoS advisories on 7.x-10.x (GHSA-3ppc-4f35-3m26 / GHSA-7r86-cg39-jmmj / GHSA-23c5-xmqv-rm74)
+  'minimatch@>=7.0.0 <11.0.1': 11.0.3
+
+# Only accept versions published at least two days ago (minutes). An urgent security fix goes in
+# minimumReleaseAgeExclude with a comment, and leaves it at the next maintenance.
+minimumReleaseAge: 2880
