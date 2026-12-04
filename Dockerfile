@@ -13,6 +13,9 @@ RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile
 
 FROM deps AS build
+# Error tracking of the browser bundle: Next.js inlines these at build time. Empty (the default), the SDK is a no-op.
+ARG NEXT_PUBLIC_SENTRY_DSN=""
+ARG NEXT_PUBLIC_SENTRY_RELEASE=""
 COPY . .
 # The site's settings are read at build time from the env_local secret, never baked into a layer.
 RUN --mount=type=secret,id=env_local,target=/app/.env.local pnpm build

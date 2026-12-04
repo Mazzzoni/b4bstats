@@ -5,6 +5,10 @@ services:
       target: runtime
       secrets:
         - env_local
+      # Error tracking, off when empty: the DSN and the release (deployed git sha) come from the compose env.
+      args:
+        NEXT_PUBLIC_SENTRY_DSN: ${SENTRY_DSN:-}
+        NEXT_PUBLIC_SENTRY_RELEASE: ${SENTRY_RELEASE:-}
     ports:
       - "127.0.0.1:${WEB_PORT:-8487}:3000"
     env_file:
@@ -13,6 +17,8 @@ services:
       NODE_ENV: production
       PORT: 3000
       HOSTNAME: 0.0.0.0
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      SENTRY_RELEASE: ${SENTRY_RELEASE:-}
     restart: unless-stopped
     init: true
     security_opt:
