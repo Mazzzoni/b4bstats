@@ -21,6 +21,7 @@
     "@mantine/core": "^9.7.3",
     "@mantine/dropzone": "^9.7.3",
     "@mantine/hooks": "^9.7.3",
+    "@sentry/nextjs": "^11.23.0",
     "chart.js": "^4.5.1",
     "chartjs-plugin-datalabels": "^2.2.0",
     "flag-icons": "latest",
