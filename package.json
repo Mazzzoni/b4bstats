@@ -14,7 +14,8 @@
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"tests/**/*.js\" \"scripts/**/*.mjs\" \"*.{js,mjs,json}\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"tests/**/*.js\" \"scripts/**/*.mjs\" \"*.{js,mjs,json}\"",
     "generate:riddens": "node scripts/generate-data.cjs riddens",
-    "test:proxy": "node tests/api-proxy.test.js"
+    "test:proxy": "node tests/api-proxy.test.js",
+    "test:translation-guard": "node tests/translation-guard.test.js"
   },
   "dependencies": {
     "@fast-csv/parse": "latest",

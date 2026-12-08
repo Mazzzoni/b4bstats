@@ -276,10 +276,8 @@ export default function Overview({ tab = 'community' }: { tab?: OverviewSection 
                 >
                   ←
                 </button>
-                <span>
-                  Page {page}
-                  {totalPages ? ' of ' + totalPages : ''}
-                </span>
+                {/* One text node, so a page translator replaces it whole. */}
+                <span>{`Page ${page}${totalPages ? ` of ${totalPages}` : ''}`}</span>
                 <button
                   disabled={loading || !hasMore}
                   onClick={() => update({ page: page + 1 })}
