@@ -21,6 +21,10 @@ export const metricLabels = {
   hordesTriggered: 'Hordes triggered',
   snitchersSilenced: 'Snitchers silenced',
 } as const;
+// 'recent' sorts by the last collection instead of a statistic.
+export type RankingSort = Metric | 'recent';
+export const isRankingSort = (value: string): value is RankingSort =>
+  value === 'recent' || Object.hasOwn(metricLabels, value);
 export interface RefreshJob {
   gamertag: string;
   status: 'queued' | 'scheduled' | 'running' | 'completed' | 'failed' | 'cooldown' | 'retry_later';
@@ -46,7 +50,7 @@ export interface Ranking {
   page: number;
   totalPages: number;
   count: number;
-  metric: Metric;
+  metric: RankingSort;
 }
 export interface BoardOptions {
   platforms: { code: string; label: string }[];

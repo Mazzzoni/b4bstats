@@ -1,5 +1,8 @@
 export const ui: Record<string, Record<string, string>> = {
   en: {
+    Activity: 'Activity',
+    'Recently refreshed': 'Recently refreshed',
+    'Last refreshed': 'Last refreshed',
     'Median progression': 'Median progression',
     'Median missions': 'Median missions',
     'Median kills': 'Median kills',
@@ -110,6 +113,9 @@ export const ui: Record<string, Record<string, string>> = {
     'Snitchers silenced': 'Snitchers silenced',
   },
   fr: {
+    Activity: 'Activité',
+    'Recently refreshed': 'Actualisés récemment',
+    'Last refreshed': 'Dernière actualisation',
     'Median progression': 'Progression médiane',
     'Median missions': 'Missions médianes',
     'Median kills': 'Éliminations médianes',
@@ -220,6 +226,9 @@ export const ui: Record<string, Record<string, string>> = {
     'Snitchers silenced': 'Mouchards éliminés',
   },
   de: {
+    Activity: 'Aktivität',
+    'Recently refreshed': 'Kürzlich aktualisiert',
+    'Last refreshed': 'Zuletzt aktualisiert',
     'Support efficiency': 'Unterstützungseffizienz',
     'Combat efficiency': 'Kampfeffizienz',
     'Weapon specialists': 'Waffenspezialisten',
@@ -290,6 +299,9 @@ export const ui: Record<string, Record<string, string>> = {
     'Snitchers silenced': 'Getötete Snitcher',
   },
   es: {
+    Activity: 'Actividad',
+    'Recently refreshed': 'Actualizados recientemente',
+    'Last refreshed': 'Última actualización',
     'Support efficiency': 'Eficiencia de apoyo',
     'Combat efficiency': 'Eficiencia de combate',
     'Weapon specialists': 'Especialistas en armas',
@@ -360,6 +372,9 @@ export const ui: Record<string, Record<string, string>> = {
     'Snitchers silenced': 'Delatores eliminados',
   },
   nl: {
+    Activity: 'Activiteit',
+    'Recently refreshed': 'Onlangs vernieuwd',
+    'Last refreshed': 'Laatst vernieuwd',
     'Support efficiency': 'Ondersteuningsefficiëntie',
     'Combat efficiency': 'Gevechtsefficiëntie',
     'Weapon specialists': 'Wapenspecialisten',
@@ -430,6 +445,9 @@ export const ui: Record<string, Record<string, string>> = {
     'Snitchers silenced': 'Snitchers gedood',
   },
   ru: {
+    Activity: 'Активность',
+    'Recently refreshed': 'Недавно обновлённые',
+    'Last refreshed': 'Последнее обновление',
     'Support efficiency': 'Эффективность поддержки',
     'Combat efficiency': 'Боевая эффективность',
     'Weapon specialists': 'Специалисты по оружию',
@@ -500,6 +518,9 @@ export const ui: Record<string, Record<string, string>> = {
     'Snitchers silenced': 'Убито стукачей',
   },
   'zh-TW': {
+    Activity: '動態',
+    'Recently refreshed': '最近更新',
+    'Last refreshed': '上次更新',
     'Support efficiency': '支援效率',
     'Combat efficiency': '戰鬥效率',
     'Weapon specialists': '武器專家',
@@ -568,6 +589,9 @@ export const ui: Record<string, Record<string, string>> = {
     'Snitchers silenced': '擊殺告密者',
   },
   ja: {
+    Activity: 'アクティビティ',
+    'Recently refreshed': '最近更新',
+    'Last refreshed': '最終更新',
     'Support efficiency': '支援効率',
     'Combat efficiency': '戦闘効率',
     'Weapon specialists': '武器スペシャリスト',
@@ -638,6 +662,9 @@ export const ui: Record<string, Record<string, string>> = {
     'Snitchers silenced': '倒したスニッチャー',
   },
   ko: {
+    Activity: '활동',
+    'Recently refreshed': '최근 갱신',
+    'Last refreshed': '마지막 갱신',
     'Support efficiency': '지원 효율',
     'Combat efficiency': '전투 효율',
     'Weapon specialists': '무기 전문가',

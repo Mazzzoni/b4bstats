@@ -9,7 +9,15 @@ import { NativeSelect, Button, SegmentedControl, Tabs } from '@mantine/core';
 import MainLayout from '@components/layouts/MainLayout';
 import PlayerSearch from './PlayerSearch';
 import { RankingTable, ErrorState, LoadingState } from './Common';
-import { Ranking, Metric, metricLabels, usePlayerApi, type BoardOptions } from '@utils/playerApi';
+import {
+  Ranking,
+  Metric,
+  metricLabels,
+  usePlayerApi,
+  isRankingSort,
+  type BoardOptions,
+  type RankingSort,
+} from '@utils/playerApi';
 import OfficialRanking, { type CombinedBoardResponse } from './OfficialRanking';
 import OverallStats, { type OverallStatsResponse } from './OverallStats';
 export default function Overview({ tab = 'community' }: { tab?: OverviewSection }) {
@@ -22,10 +30,9 @@ export default function Overview({ tab = 'community' }: { tab?: OverviewSection 
   }, [router.isReady]);
   const query = (key: string, fallback: string) =>
     typeof router.query[key] === 'string' ? (router.query[key] as string) : fallback;
-  const requestedMetric = query('metric', 'missions');
-  const metric: Metric = Object.hasOwn(metricLabels, requestedMetric)
-    ? (requestedMetric as Metric)
-    : 'missions';
+  // Recently collected players first, so someone who just looked themselves up finds their row.
+  const requestedMetric = query('metric', 'recent');
+  const metric: RankingSort = isRankingSort(requestedMetric) ? requestedMetric : 'recent';
   const order = query('order', 'desc') === 'asc' ? 'asc' : 'desc';
   const requestedPage = Number(query('page', '1'));
   const page =
@@ -56,6 +63,7 @@ export default function Overview({ tab = 'community' }: { tab?: OverviewSection 
   const selectedWeapon = weaponOptions.data?.data.find((target) => target.id === weapon);
   const metricOption = (value: Metric) => ({ value, label: tr(metricLabels[value]) });
   const rankingOptions = [
+    { group: tr('Activity'), items: [{ value: 'recent', label: tr('Recently refreshed') }] },
     {
       group: tr('Totals and progression'),
       items: (Object.keys(metricLabels) as Metric[])
@@ -199,7 +207,7 @@ export default function Overview({ tab = 'community' }: { tab?: OverviewSection 
                 </>
               )}
               {tab === 'community' &&
-                (metric !== 'missions' ||
+                (metric !== 'recent' ||
                   order !== 'desc' ||
                   typeof router.query.name === 'string') && (
                   <Button
@@ -219,7 +227,7 @@ export default function Overview({ tab = 'community' }: { tab?: OverviewSection 
           {tab === 'community' && isEfficiencyMetric(metric) && (
             <p className="px-5 pb-4 text-xs text-muted">
               {tr('Per completed mission. Minimum 50 missions to qualify.')}
-              {supportMetrics.includes(metric) &&
+              {supportMetrics.includes(metric as Metric) &&
                 ' ' + tr('Healing counts teammates only, excluding self-healing.')}
             </p>
           )}

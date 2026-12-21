@@ -2,7 +2,15 @@ import { useUI } from '@translations/useUI';
 import Link from 'next/link';
 import { rankingColumns, isEfficiencyMetric } from '@utils/communityRankings';
 import { useRouter } from 'next/router';
-import { Player, Metric, Ranking, metricLabels, number, playerHref } from '@utils/playerApi';
+import {
+  Player,
+  Metric,
+  Ranking,
+  metricLabels,
+  number,
+  playerHref,
+  type RankingSort,
+} from '@utils/playerApi';
 import { ArrowRight, AlertCircle, RefreshCw } from 'react-feather';
 export function PlayerAvatar({
   player,
@@ -89,6 +97,31 @@ export function RankNumber({ rank }: { rank?: number | null }) {
     </span>
   );
 }
+const relativeUnits: [Intl.RelativeTimeFormatUnit, number][] = [
+  ['year', 31536000],
+  ['month', 2592000],
+  ['week', 604800],
+  ['day', 86400],
+  ['hour', 3600],
+  ['minute', 60],
+];
+export function RefreshedAgo({ date, locale }: { date: string | null; locale?: string }) {
+  if (!date) return <>—</>;
+  const seconds = (Date.parse(date) - Date.now()) / 1000;
+  const [unit, size] = relativeUnits.find(([, size]) => Math.abs(seconds) >= size) ?? ['second', 1];
+  const label = new Intl.RelativeTimeFormat(locale === 'default' ? 'en' : locale, {
+    numeric: 'auto',
+  }).format(Math.round(seconds / size), unit);
+  // Rendered on the client only (the ranking loads after hydration), so "now" cannot drift.
+  return (
+    <time
+      dateTime={date}
+      title={new Date(date).toLocaleString(locale === 'default' ? 'en' : locale)}
+    >
+      {label}
+    </time>
+  );
+}
 export function RankingTable({
   ranking,
   selected = 'kills',
@@ -98,15 +131,27 @@ export function RankingTable({
   onSort,
 }: {
   ranking: Ranking;
-  selected?: Metric;
+  selected?: RankingSort;
   weaponLabel?: string;
   compact?: boolean;
   order?: 'asc' | 'desc';
-  onSort?: (metric: Metric) => void;
+  onSort?: (metric: RankingSort) => void;
 }) {
   const tr = useUI();
   const { locale } = useRouter();
-  const columns: Metric[] = compact ? [selected] : rankingColumns(selected);
+  const recent = selected === 'recent';
+  const columns: Metric[] = compact && !recent ? [selected] : rankingColumns(selected);
+  const sortHeader = (key: RankingSort, label: string) =>
+    onSort ? (
+      <button className="ranking-sort" onClick={() => onSort(key)}>
+        {label}{' '}
+        <span aria-hidden="true">{key === selected ? (order === 'desc' ? '↓' : '↑') : '↕'}</span>
+      </button>
+    ) : (
+      label
+    );
+  const ariaSort = (key: RankingSort) =>
+    key === selected ? (order === 'desc' ? 'descending' : 'ascending') : 'none';
   const columnLabel = (key: Metric) =>
     key === 'weaponKills' && weaponLabel
       ? `${tr('Weapon kills')}: ${weaponLabel}`
@@ -134,27 +179,22 @@ export function RankingTable({
       <table className={'players-table ' + (compact ? 'players-table-compact' : '')}>
         <thead>
           <tr>
-            <th scope="col">{tr('Rank')}</th>
+            {/* A position in a recency list is not a rank, so it has none. */}
+            {!recent && <th scope="col">{tr('Rank')}</th>}
             <th scope="col">{tr('Cleaner')}</th>
+            {recent && (
+              <th scope="col" aria-sort={ariaSort('recent')} className="players-selected-column">
+                {sortHeader('recent', tr('Last refreshed'))}
+              </th>
+            )}
             {columns.map((k) => (
               <th
                 scope="col"
                 key={k}
-                aria-sort={
-                  k === selected ? (order === 'desc' ? 'descending' : 'ascending') : 'none'
-                }
+                aria-sort={ariaSort(k)}
                 className={k === selected ? 'players-selected-column' : ''}
               >
-                {onSort ? (
-                  <button className="ranking-sort" onClick={() => onSort(k)}>
-                    {columnLabel(k)}{' '}
-                    <span aria-hidden="true">
-                      {k === selected ? (order === 'desc' ? '↓' : '↑') : '↕'}
-                    </span>
-                  </button>
-                ) : (
-                  columnLabel(k)
-                )}
+                {sortHeader(k, columnLabel(k))}
               </th>
             ))}
           </tr>
@@ -162,9 +202,11 @@ export function RankingTable({
         <tbody>
           {ranking.results.map((p) => (
             <tr key={p.gamertag}>
-              <td>
-                <RankNumber rank={p.rank} />
-              </td>
+              {!recent && (
+                <td>
+                  <RankNumber rank={p.rank} />
+                </td>
+              )}
               <td>
                 <Link href={playerHref(p.gamertag)} className="players-person">
                   <PlayerAvatar player={p} />
@@ -173,6 +215,11 @@ export function RankingTable({
                   </span>
                 </Link>
               </td>
+              {recent && (
+                <td className="players-selected-column">
+                  <RefreshedAgo date={p.fetchedAt} locale={locale} />
+                </td>
+              )}
               {columns.map((k) => (
                 <td key={k} className={k === selected ? 'players-selected-column' : ''}>
                   {k === 'progression' && p.progression ? (

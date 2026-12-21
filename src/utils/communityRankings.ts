@@ -1,11 +1,12 @@
-import type { Metric } from './playerApi';
+import type { Metric, RankingSort } from './playerApi';
 
 export const supportMetrics: Metric[] = ['healingOthersPerMission', 'revivesPerMission'];
 export const combatMetrics: Metric[] = ['killsPerMission', 'damagePerMission'];
-export const isEfficiencyMetric = (metric: Metric) =>
-  supportMetrics.includes(metric) || combatMetrics.includes(metric);
+export const isEfficiencyMetric = (metric: RankingSort) =>
+  metric !== 'recent' && (supportMetrics.includes(metric) || combatMetrics.includes(metric));
 
-export function rankingColumns(selected: Metric): Metric[] {
+export function rankingColumns(selected: RankingSort): Metric[] {
+  if (selected === 'recent') return ['missions', 'kills', 'damage'];
   if (supportMetrics.includes(selected))
     return [...new Set([selected, ...supportMetrics, 'missions'] as Metric[])];
   if (combatMetrics.includes(selected))
